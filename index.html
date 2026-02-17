@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmy Cakes N MORE | Agbara</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. SETUP & COLORS --- */
+        :root {
+            --gold: #C5A059;       /* The specific gold color from your image */
+            --dark: #2C1A11;       /* Dark Brown for text */
+            --green: #25D366;      /* WhatsApp Green */
+            --light-bg: #F9F9F9;
+            --white: #ffffff;
+            --card-radius: 24px;   /* Very round corners like the screenshot */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* The fancy heading font */
+        }
+
+        /* --- 2. HEADER --- */
+        nav {
+            background: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', cursive;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.1;
+        }
+        .logo span {
+            display: block;
+            font-size: 10px;
+            font-family: 'Poppins', sans-serif;
+            color: #555;
+            letter-spacing: 2px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: #333;
+        }
+
+        /* --- 3. HERO SECTION (Main Image) --- */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Dark overlay so text pops */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 600px;
+        }
+
+        .location-badge {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic; /* Makes "Baked Fresh" look slanted */
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-filled {
+            background: #4A3B32;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* --- 4. ABOUT TEXT --- */
+        .about-text {
+            padding: 40px 20px;
+            text-align: left;
+            background: var(--white);
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* --- 5. PRODUCT CARDS (The exact look you want) --- */
+        .gallery-section {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Soft premium shadow */
+        }
+
+        .card-image-box {
+            position: relative;
+            height: 250px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tags on top of image */
+        .tag-left {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .heart-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .card-details {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-desc {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* The 'Order on WhatsApp' Button */
+        .wa-order-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--gold); /* Gold Border */
+            border-radius: 15px;
+            background: transparent;
+            color: var(--dark);
+            font-weight: 600;
+            text-decoration: none;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .wa-order-btn:hover {
+            background: #fff8e1;
+        }
+
+        /* --- 6. FLOATING ACTION BUTTONS --- */
+        .float-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .ask-ai-btn {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            Emmy Cakes
+            <span>N MORE</span>
+        </div>
+        <div class="menu-icon"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="location-badge">✨ Open 24 Hours in Agbara</span>
+            <h1>Delicious Moments,<br><span>Baked Fresh 24/7</span></h1>
+            <p>Premium cakes, mouth-watering snacks, and delightful treats crafted with love and the finest ingredients.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-filled">Explore Menu ></a>
+                <a href="tel:08035396412" class="btn-outline">Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-text">
+        <span class="section-label">ABOUT EMMY CAKES</span>
+        <h2>Crafting Sweet Memories in Agbara</h2>
+        <p>At Emmy Cakes n More, we believe every celebration deserves a centerpiece that looks as good as it tastes. Located in the heart of <strong>Eedu, Agbara</strong>, we have been serving our community with premium confectionery for years.</p>
+        <p>Whether it's a 3 AM snack craving or a meticulously planned wedding, our doors are always open—literally!</p>
+    </section>
+
+    <section class="gallery-section" id="menu">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span class="section-label">OUR GALLERY</span>
+            <h2 style="font-size: 2rem;">A Taste of Perfection</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-image-box">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="card-img" alt="Chocolate Cake">
+                <span class="tag-left" style="background: #D4AF37;">RICH</span>
+                <span class="tag-price">From ₦16,500</span>
+                <div class="heart-icon"><i class="far fa-heart"></i></div>
+            </div>
+            <div class="card-details">
+                <h3 class="card-title">Chocolate Dream</h3>
+                <p class="card-desc">Rich, dark chocolate ganache cake for the ultimate cocoa lovers.</p>
+                <a href="https://wa.me/2348035396412?text=I%20want%20Chocolate%20Dream" class="wa-order-btn">
+                    <i class="far fa-comment"></i> Order on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-image-box">
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="card-img" alt="Small Chops">
+                <span class="tag-left" style="background: #E6AC00;">PARTY FAVORITE</span>
+                <span class="tag-price">Packs from ₦2,500</span>
+                <div class="heart-icon"><i class="far fa-heart"></i></div>
+            </div>
+            <div class="card-details">
+                <h3 class="card-title">Small Chops</h3>
+                <p class="card-desc">Perfect for parties: Puff-puff, Samosa, Spring rolls, and gizzard.</p>
+                <a href="https://wa.me/2348035396412?text=I%20want%20Small%20Chops" class="wa-order-btn">
+                    <i class="far fa-comment"></i> Order on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-image-box">
+                <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="card-img" alt="Wedding Cake">
+                <span class="tag-left" style="background: #8B4513;">ELEGANT</span>
+                <span class="tag-price">Custom Quote</span>
+                <div class="heart-icon"><i class="far fa-heart"></i></div>
+            </div>
+            <div class="card-details">
+                <h3 class="card-title">Wedding Cakes</h3>
+                <p class="card-desc">Exquisite tiered designs tailored to your dream wedding theme.</p>
+                <a href="https://wa.me/2348035396412?text=I%20need%20a%20quote%20for%20a%20Wedding%20Cake" class="wa-order-btn">
+                    <i class="far fa-comment"></i> Order on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-image-box">
+                <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="card-img" alt="Cupcakes">
+                <span class="tag-left" style="background: #D4AF37;">SWEET TREATS</span>
+                <span class="tag-price">From ₦1,200</span>
+                <div class="heart-icon"><i class="far fa-heart"></i></div>
+            </div>
+            <div class="card-details">
+                <h3 class="card-title">Cupcakes & Cookies</h3>
+                <p class="card-desc">Bite-sized delights for gifts or just because you deserve it.</p>
+                <a href="https://wa.me/2348035396412?text=I%20want%20Cupcakes" class="wa-order-btn">
+                    <i class="far fa-comment"></i> Order on WhatsApp
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="float-container">
+        <div class="ask-ai-btn">
+            <i class="fas fa-star" style="color: gold;"></i> ASK AI
+        </div>
+        <a href="https://wa.me/2348035396412" class="chat-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+</body>
+</html>
